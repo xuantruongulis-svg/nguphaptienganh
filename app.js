@@ -370,7 +370,7 @@ function proceedOpenStudyDrawer(subId, foundChapter, foundTopic, foundSub) {
         
         // Render loading state, then check to render either iframe or placeholder card
         if (pdfContentArea) {
-            const pdfUrl = "/" + foundTopic.pdfPath.replace(/^\//, "");
+            const pdfUrl = foundTopic.pdfPath.replace(/^\//, "");
             
             // If running on file:// protocol, show server setup card
             if (window.location.protocol === "file:") {
