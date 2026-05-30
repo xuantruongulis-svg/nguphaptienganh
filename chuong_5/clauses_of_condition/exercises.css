@@ -1,0 +1,15 @@
+/* AeroGrammar Chapter 5 (ĐỘNG TỪ & CÁC THÌ) - Localized Exercise Style Overrides */
+
+/*
+   ==========================================================================
+   Chào mừng bạn đến với tệp cấu hình CSS riêng của Chương 5!
+   
+   Tệp này dùng để tinh chỉnh, ghi đè hoặc thêm mới các thuộc tính giao diện
+   dành riêng cho các bài tập của Chương 5 (ĐỘNG TỪ & CÁC THÌ) mà không ảnh hưởng tới chương khác.
+   ==========================================================================
+*/
+
+/* Tùy chỉnh màu sắc viền/bóng phát sáng của nhãn phân loại bài tập Động từ */
+.worksheet-badge.input-write {
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.12);
+}

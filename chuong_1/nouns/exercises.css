@@ -1,0 +1,26 @@
+/* AeroGrammar Chapter 1 (NOUNS) - Localized Exercise Style Overrides */
+
+/*
+   ==========================================================================
+   Chào mừng bạn đến với tệp cấu hình CSS riêng của Chương 1!
+   
+   Tệp này dùng để tinh chỉnh, ghi đè hoặc thêm mới các thuộc tính giao diện
+   dành riêng cho các bài tập của Chương 1 (DANH TỪ) mà không ảnh hưởng tới chương khác.
+   
+   Một số tùy chỉnh gợi ý bạn có thể thực hiện tại đây:
+   - Thay đổi độ rộng (width) của các ô trống điền từ cho vừa khít với đáp án Danh từ.
+   - Thêm các màu sắc hoặc hiệu ứng viền phát sáng đặc trưng cho nút phân loại danh từ C/U.
+   - Điều chỉnh cỡ chữ (font-size) hoặc khoảng cách dòng đối với các câu hỏi Danh từ quá dài.
+   ==========================================================================
+*/
+
+/* Tùy chỉnh màu sắc viền/bóng phát sáng của nhãn phân loại bài tập Danh từ */
+.worksheet-badge.classify {
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12);
+}
+
+/* Gợi ý tùy chỉnh kích thước ô điền từ cho khớp với các cụm danh từ dài ở Bài II */
+.worksheet-text-input {
+    min-width: 125px;
+    letter-spacing: 0.01em;
+}

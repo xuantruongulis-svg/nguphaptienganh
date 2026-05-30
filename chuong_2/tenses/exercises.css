@@ -1,0 +1,15 @@
+/* AeroGrammar Chapter 2 (PRONOUNS) - Localized Exercise Style Overrides */
+
+/*
+   ==========================================================================
+   Chào mừng bạn đến với tệp cấu hình CSS riêng của Chương 2!
+   
+   Tệp này dùng để tinh chỉnh, ghi đè hoặc thêm mới các thuộc tính giao diện
+   dành riêng cho các bài tập của Chương 2 (ĐẠI TỪ) mà không ảnh hưởng tới chương khác.
+   ==========================================================================
+*/
+
+/* Tùy chỉnh màu sắc viền/bóng phát sáng của nhãn phân loại bài tập Đại từ */
+.worksheet-badge.inline-choice {
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.12);
+}

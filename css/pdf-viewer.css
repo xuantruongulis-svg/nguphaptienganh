@@ -1,0 +1,416 @@
+/* AeroGrammar Design System - Textbook Study View & PDF Viewer Drawer */
+
+/* ==========================================
+   9. INTERACTIVE STUDY PANEL (DRAWER) & ACCORDION THEORY
+   ========================================== */
+.study-drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.study-drawer-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.study-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: min(var(--drawer-width), 92%);
+    height: 100vh;
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.study-drawer.active {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.drawer-header-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.drawer-header-title .breadcrumb {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-purple);
+}
+
+.drawer-header-title h2 {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.btn-close-drawer {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.btn-close-drawer:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    transform: rotate(90deg);
+}
+
+/* Tabs inside Drawer */
+.drawer-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(9, 13, 34, 0.2);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 16px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab-btn i {
+    width: 18px;
+    height: 18px;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    color: var(--accent-purple);
+    border-bottom-color: var(--accent-purple);
+    background-color: var(--bg-secondary);
+}
+
+.drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.tab-content.hidden {
+    display: none;
+}
+
+/* Theory Content Rich Styles */
+.theory-rich-content {
+    line-height: 1.65;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.theory-rich-content h3 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    margin: 20px 0 10px 0;
+}
+
+.theory-rich-content h3:first-child {
+    margin-top: 0;
+}
+
+.theory-rich-content p {
+    margin-bottom: 16px;
+}
+
+.theory-rich-content ul, .theory-rich-content ol {
+    margin-left: 20px;
+    margin-bottom: 16px;
+}
+
+.theory-rich-content li {
+    margin-bottom: 6px;
+}
+
+/* Blockquote Callouts for Grammar Rules and Examples */
+.theory-rich-content blockquote {
+    background-color: var(--bg-tertiary);
+    border-left: 4px solid var(--accent-blue);
+    padding: 16px;
+    border-radius: 0 12px 12px 0;
+    margin: 16px 0;
+    font-style: italic;
+}
+
+.theory-rich-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.9rem;
+}
+
+.theory-rich-content th, .theory-rich-content td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.theory-rich-content th {
+    font-weight: 700;
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.theory-rich-content code {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.85em;
+    color: var(--accent-purple);
+}
+
+/* ==========================================
+   11. IMMERSIVE TEXTBOOK SPLIT VIEW STYLES
+   ========================================== */
+.lesson-header-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 0;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 14px 24px;
+    border-radius: 18px;
+    backdrop-filter: blur(var(--glass-blur));
+}
+
+.btn-back-home {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-back-home:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color-hover);
+    transform: translateX(-4px);
+}
+
+.lesson-title-area .breadcrumb {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-purple);
+    letter-spacing: 0.05em;
+}
+
+.lesson-title-area h2 {
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    margin-top: 6px;
+}
+
+.lesson-split-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.theory-panel, .practice-panel {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    transition: border-color 0.3s;
+}
+
+.theory-panel:hover, .practice-panel:hover {
+    border-color: var(--border-color-hover);
+}
+
+.theory-footer-actions {
+    margin-top: 32px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+}
+
+.theory-footer-actions .btn-primary {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ==========================================
+   15. DYNAMIC COMPACT PDF VIEWER LAYOUT
+   ========================================== */
+.pdf-viewer-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.35s ease;
+}
+
+.pdf-content-area {
+    margin-top: 20px;
+    width: 100%;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdf-iframe {
+    width: 100%;
+    height: 650px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+/* Premium PDF Placeholder Card */
+.pdf-placeholder-card {
+    background: var(--card-bg);
+    border: 1px dashed rgba(var(--accent-blue-rgb), 0.25);
+    border-radius: 16px;
+    padding: 48px 32px;
+    text-align: center;
+    max-width: 550px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+.pdf-placeholder-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.pdf-icon-circle {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, rgba(var(--accent-blue-rgb), 0.15), rgba(var(--accent-purple-rgb), 0.15));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-blue);
+}
+
+.pdf-icon-circle i {
+    width: 32px;
+    height: 32px;
+}
+
+.pdf-placeholder-card h3 {
+    font-size: 1.4rem;
+    color: var(--text-primary);
+}
+
+.pdf-placeholder-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.pdf-placeholder-card code {
+    background-color: var(--bg-tertiary);
+    color: var(--accent-purple);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+}
+
+.pdf-placeholder-card .pdf-btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.pdf-placeholder-card .btn-download {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.pdf-placeholder-card .btn-download:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+/* Textbook Media Queries */
+@media (max-width: 1100px) {
+    .lesson-split-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .study-drawer {
+        max-width: 100%;
+    }
+}

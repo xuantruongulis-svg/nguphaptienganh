@@ -1,0 +1,15 @@
+# System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.suo
+*.ntuser.ini
+
+# Local/Temp Files
+node_modules/
+.npm/
+*.log

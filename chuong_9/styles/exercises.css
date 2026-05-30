@@ -1,0 +1,15 @@
+/* AeroGrammar Chapter 9 (GIỚI TỪ) - Localized Exercise Style Overrides */
+
+/*
+   ==========================================================================
+   Chào mừng bạn đến với tệp cấu hình CSS riêng của Chương 9!
+   
+   Tệp này dùng để tinh chỉnh, ghi đè hoặc thêm mới các thuộc tính giao diện
+   dành riêng cho các bài tập của Chương 9 (GIỚI TỪ) mà không ảnh hưởng tới chương khác.
+   ==========================================================================
+*/
+
+/* Tùy chỉnh màu sắc viền/bóng phát sáng của nhãn phân loại bài tập Giới từ */
+.worksheet-badge.fill-blank {
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.12);
+}

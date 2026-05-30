@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroGrammar - Luyện Tập Ngữ Pháp Tiếng Anh Chuyên Sâu</title>
+    <meta name="description" content="Nền tảng học và luyện tập ngữ pháp tiếng Anh trực quan, hiện đại bám sát giáo trình Giải thích Ngữ pháp Tiếng Anh.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- PDF.js for local PDF rendering (image-based PDF support) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module" id="pdfjs-script"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation (Permanently on the Right) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <div class="logo-icon">AG</div>
+                    <span class="logo-text">Aero<span>Grammar</span></span>
+                </div>
+                <button class="btn-close-sidebar" id="btnCloseSidebar" aria-label="Close Sidebar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section-title" id="navChaptersTitle">MỤC LỤC SÁCH</div>
+                <div class="sidebar-chapters-list" id="sidebarChaptersList">
+                    <!-- Chapters and topics tree will be injected dynamically here -->
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">U</div>
+                    <div class="user-info">
+                        <span class="user-name">Học Viên Aero</span>
+                        <span class="user-level">Beginner to Advanced</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area (on the Left) -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="btn-toggle-sidebar" id="btnToggleSidebar" aria-label="Open Sidebar">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-box">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Tìm nhanh chủ đề ngữ pháp... (Nhấn '/' để tìm)">
+                        <span class="search-shortcut">/</span>
+                        <div class="search-results-dropdown" id="searchResults">
+                            <!-- Search results injected here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Progress Bar Header -->
+                    <div class="header-progress">
+                        <span class="progress-label">Tiến độ chung</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="headerProgressFill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-percentage" id="headerProgressPercentage">0%</span>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button class="btn-icon" id="themeToggle" title="Chuyển đổi giao diện Sáng/Tối">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- IMMERSIVE TEXTBOOK STUDY VIEW (PERMANENT DUAL-COLUMN LAYOUT) -->
+            <div class="content-body" id="lessonView">
+                
+                <!-- Lesson Navigation & Title Block -->
+                <div class="lesson-header-block">
+                    <div class="lesson-title-area">
+                        <div class="breadcrumb" id="lessonBreadcrumb">Chương 1 > Danh từ</div>
+                        <h2 id="lessonTitle">I. Định nghĩa Danh từ</h2>
+                    </div>
+                </div>
+
+                <!-- Pure Focused Practice Panel Layout -->
+                <div class="practice-container">
+                    <!-- Left/Full Column: PDF Viewer Panel -->
+                    <div class="pdf-viewer-panel hidden" id="pdfViewerPanel">
+                        <div class="pdf-content-area" id="pdfContentArea">
+                            <!-- Placeholder or Iframe goes here -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Practice Quiz Panel -->
+                    <div class="practice-panel hidden" id="practicePanel">
+
+                        <!-- Exercise Selection Container -->
+                        <div class="exercise-selection-container" id="exerciseSelectionContainer">
+                            <p class="selection-intro">Chọn bài tập từ danh sách bên dưới để bắt đầu luyện tập:</p>
+                            <div class="exercise-grid" id="exerciseGrid">
+                                <!-- Dynamic Exercise cards go here -->
+                            </div>
+                        </div>
+
+                        <!-- Quiz Engine Container -->
+                        <div class="quiz-panel hidden" id="quizPanel">
+                            <!-- Focus Toolbar -->
+                            <div class="quiz-toolbar">
+                                <button class="quiz-back-btn" id="quizBackBtn">
+                                    <i data-lucide="arrow-left"></i>
+                                    <span>Quay lại</span>
+                                </button>
+                                <span class="quiz-active-title" id="quizActiveTitle">Bài tập</span>
+                                <button class="btn-flag-question" id="btnFlagQuestion" title="Đánh dấu câu hỏi này">
+                                    <i data-lucide="flag" class="flag-icon" id="flagIcon"></i>
+                                    <span>Đánh dấu</span>
+                                </button>
+                            </div>
+
+                            <div class="quiz-progress">
+                                <div class="quiz-progress-text">Câu <span id="currentQuestionNum">1</span> / <span id="totalQuestionsNum">5</span></div>
+                                <div class="quiz-progress-bar">
+                                    <div class="quiz-progress-fill" id="quizProgressFill" style="width: 20%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Question Navigation Grid Map -->
+                            <div class="quiz-navigation-map" id="quizNavigationMap">
+                                <!-- Dynamically injected cell numbers -->
+                            </div>
+
+                            <!-- Question Box -->
+                            <div class="question-container">
+                                <p class="question-text" id="questionText">Đang tải câu hỏi...</p>
+                                <div class="quiz-options" id="quizOptions">
+                                    <!-- Options injected here -->
+                                </div>
+                            </div>
+
+                            <!-- Feedback -->
+                            <div class="quiz-feedback hidden" id="quizFeedback">
+                                <div class="feedback-status">
+                                    <i data-lucide="check-circle-2" class="icon-correct"></i>
+                                    <i data-lucide="alert-circle" class="icon-incorrect"></i>
+                                    <span id="feedbackText">Chính xác!</span>
+                                </div>
+                                <div class="feedback-explanation">
+                                    <strong>Giải thích ngữ pháp:</strong>
+                                    <p id="feedbackExplanation">...</p>
+                                </div>
+                            </div>
+
+                            <!-- Next Button -->
+                            <div class="quiz-actions">
+                                <button class="btn-primary hidden" id="btnNextQuestion">
+                                    <span>Tiếp theo</span>
+                                    <i data-lucide="arrow-right"></i>
+                                </button>
+                            </div>
+
+                            <!-- End Screen -->
+                            <div class="quiz-end-screen hidden" id="quizEndScreen">
+                                <div class="end-icon">
+                                    <i data-lucide="trophy"></i>
+                                </div>
+                                <h3>Chúc mừng bạn đã hoàn thành!</h3>
+                                
+                                <div class="end-visual-progress">
+                                    <div class="circular-progress" id="quizCircularProgress">
+                                        <div class="progress-value" id="quizProgressValue">0%</div>
+                                    </div>
+                                </div>
+
+                                <p class="end-score-text">Đạt điểm: <span id="endQuizScore">0/0</span></p>
+                                <div class="end-stats">
+                                    <div class="end-stat-item">
+                                        <span id="endQuizAccuracy">0%</span>
+                                        <p>Tỷ lệ đúng</p>
+                                    </div>
+                                    <div class="end-stat-item">
+                                        <span id="endQuizPoints">+150 XP</span>
+                                        <p>Tích lũy</p>
+                                    </div>
+                                </div>
+
+                                <!-- Detailed Review Accordion -->
+                                <div class="quiz-review-section">
+                                    <h4 class="review-title">Xem lại chi tiết bài làm</h4>
+                                    <div class="review-list" id="quizReviewList">
+                                        <!-- Dynamic list of answered items with accordion explanations -->
+                                    </div>
+                                </div>
+
+                                <div class="quiz-end-actions" style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%; margin-top: 1.5rem;">
+                                    <button class="btn-primary" id="btnRestartQuiz" style="width: 100%;">Luyện tập lại bài này</button>
+                                    <button class="btn-return-selection hidden" id="btnReturnToSelection" style="width: 100%;">
+                                        <i data-lucide="list"></i>
+                                        <span>Quay lại danh sách bài tập</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+    </div>
+
+    <!-- App JS Logic -->
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
